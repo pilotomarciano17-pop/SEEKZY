@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seekzy Hub · Centro de Recursos y Comunidad</title>
+    
+    <!-- Meta tags para SEO -->
+    <meta name="description" content="Seekzy Hub: Centro de recursos, documentación y comunidad para desarrolladores y usuarios. Encuentra términos, políticas, seguridad y más.">
+    <meta name="keywords" content="términos, privacidad, seguridad, estado, comunidad, documentación, contacto, cookies, Seekzy">
+    <meta name="author" content="Seekzy">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="Seekzy Hub · Centro de Recursos">
+    <meta property="og:description" content="Documentación, comunidad y recursos para desarrolladores y usuarios.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200">
+    <meta property="og:url" content="https://seekzy.com/hub">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Seekzy Hub">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Seekzy Hub · Centro de Recursos">
+    <meta name="twitter:description" content="Documentación, comunidad y recursos para desarrolladores y usuarios.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200">
+    
+    <!-- Favicon - MISMO QUE LA PÁGINA PRINCIPAL (naranja) -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23E67E22' /%3E%3Cpath d='M35 35 L50 20 L65 35 L58 35 L58 58 L42 58 L42 35Z' fill='white' /%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23E67E22' /%3E%3Cpath d='M35 35 L50 20 L65 35 L58 35 L58 58 L42 58 L42 35Z' fill='white' /%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <style>
+        /* Estilos completos - Versión informativa con colores neutros */
+        * { font-family: 'Quicksand', sans-serif; }
+        
+        :root {
+            --accent-color: #E67E22;        /* Naranja principal de Seekzy */
+            --accent-dark: #BF5B1A;          /* Naranja oscuro */
+            --accent-soft: #fef2e6;           /* Naranja muy suave para fondos */
+            --neutral-dark: #2c3e50;          /* Gris oscuro neutro */
+            --neutral-medium: #6c757d;        /* Gris medio */
+            --neutral-light: #e9ecef;          /* Gris claro */
+            --bg-claro: #f8f9fa;
+            --texto-claro: #212529;
+            --bg-oscuro: #121212;
+            --texto-oscuro: #eaeef2;
+            --card-oscuro: #1e1e2a;
+            --transicion: all 0.3s ease;
+        }
+        
+        body {
+            transition: background-color 0.3s, color 0.3s;
+            background-color: var(--bg-claro);
+        }
+        
+        /* Modo oscuro */
+        .dark-mode {
+            background-color: var(--bg-oscuro);
+            color: var(--texto-oscuro);
+        }
+        
+        .dark-mode .card,
+        .dark-mode .modal-content,
+        .dark-mode .bg-light,
+        .dark-mode .bg-soft,
+        .dark-mode footer {
+            background-color: var(--card-oscuro) !important;
+            color: var(--texto-oscuro) !important;
+            border-color: #334 !important;
+        }
+        
+        .dark-mode .navbar {
+            background-color: #1a1a2a !important;
+        }
+        
+        .dark-mode .navbar .nav-link {
+            color: white !important;
+        }
+        
+        .dark-mode .navbar .nav-link:hover,
+        .dark-mode .navbar .nav-link.active {
+            color: var(--accent-color) !important;
+        }
+        
+        .dark-mode .btn-outline-secondary {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        .dark-mode .btn-outline-secondary:hover {
+            background: var(--accent-color);
+            color: #121212;
+        }
+        
+        .dark-mode .text-muted {
+            color: #aaa !important;
+        }
+        
+        /* Branding - MISMO LOGO QUE LA PÁGINA PRINCIPAL */
+        .brand-hub {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, var(--accent-color), var(--accent-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .brand-frase {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: var(--neutral-medium);
+            font-weight: 500;
+        }
+        
+        .dark-mode .brand-frase {
+            color: var(--accent-color);
+        }
+        
+        /* Colores neutros */
+        .bg-soft {
+            background-color: var(--accent-soft) !important;
+        }
+        
+        .text-accent {
+            color: var(--accent-color) !important;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+            border: 1px solid var(--accent-dark);
+            transition: var(--transicion);
+        }
+        
+        .btn-accent:hover {
+            background-color: var(--accent-dark);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+        
+        .btn-outline-accent {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            transition: var(--transicion);
+        }
+        
+        .btn-outline-accent:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(230, 126, 34, 0.3);
+        }
+        
+        /* Navegación */
+        .navbar {
+            background-color: white !important;
+            border-bottom: 1px solid var(--neutral-light);
+        }
+        
+        .nav-link {
+            transition: var(--transicion);
+            position: relative;
+            margin: 0 5px;
+            color: var(--neutral-dark) !important;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        /* Efectos hover para cards */
+        .hover-card {
+            transition: var(--transicion);
+            border: 1px solid var(--neutral-light);
+            border-radius: 12px;
+        }
+        
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px -8px rgba(230, 126, 34, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        /* Botón flotante de contacto - naranja */
+        .floating-contact-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+            z-index: 1050;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+        
+        .floating-contact-btn:hover {
+            background-color: var(--accent-dark);
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.6);
+        }
+        
+        /* Footer estilo hub */
+        .footer-hub {
+            border-top: 1px solid var(--neutral-light);
+            background-color: white;
+            margin-top: 3rem;
+        }
+        
+        .dark-mode .footer-hub {
+            background-color: var(--card-oscuro);
+            border-top-color: #334;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li a {
+            color: var(--neutral-medium);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .dark-mode .footer-links li a {
+            color: #8b949e;
+        }
+        
+        .footer-links li a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        
+        .social-icon {
+            color: var(--neutral-medium);
+            font-size: 1.3rem;
+            transition: var(--transicion);
+        }
+        
+        .dark-mode .social-icon {
+            color: #8b949e;
+        }
+        
+        .social-icon:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Estilos para sección de recursos */
+        .resource-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: 100%;
+            transition: var(--transicion);
+            border: 1px solid var(--neutral-light);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px -8px rgba(230, 126, 34, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        .dark-mode .resource-card {
+            background-color: var(--card-oscuro);
+            border-color: #334;
+        }
+        
+        .resource-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .doc-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--neutral-light);
+        }
+        
+        .dark-mode .doc-section {
+            background-color: var(--card-oscuro);
+            border-color: #334;
+        }
+        
+        .list-group-item {
+            background-color: transparent;
+            border: none;
+            padding: 0.5rem 0;
+        }
+        
+        /* Badges */
+        .badge-status {
+            background-color: var(--neutral-light);
+            color: var(--neutral-dark);
+            padding: 0.35rem 0.65rem;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .badge-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .brand-hub {
+                font-size: 1.2rem;
+            }
+            
+            .footer-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .social-icons {
+                justify-content: center;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón flotante para contacto rápido (naranja) -->
+    <div class="floating-contact-btn" id="contactFloatBtn" data-bs-toggle="modal" data-bs-target="#contactModal">
+        <i class="bi bi-envelope-fill"></i>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <!-- MISMO LOGO DE LA PÁGINA PRINCIPAL -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='28' fill='%23E67E22' stroke='%23BF5B1A' stroke-width='2'/%3E%3Cpath d='M22 20 L18 28 L22 28 L20 34 L26 30 L30 38 L34 30 L40 34 L38 28 L42 28 L38 20 L34 26 L30 18 L26 26 L22 20Z' fill='white'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23BF5B1A'/%3E%3Ccircle cx='36' cy='24' r='2' fill='%23BF5B1A'/%3E%3C/svg%3E" alt="Logo Seekzy" width="40" height="40" class="me-2">
+                <div>
+                    <span class="brand-hub">SEEKZY HUB</span>
+                    <span class="brand-frase d-block">CONECTA·APRENDE·CRECE</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio"><i class="bi bi-house"></i> Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#recursos"><i class="bi bi-collection"></i> Recursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#comunidad"><i class="bi bi-people"></i> Comunidad</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#documentacion"><i class="bi bi-file-text"></i> Docs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#noticias"><i class="bi bi-newspaper"></i> Noticias</a></li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-secondary rounded-pill px-3" id="darkToggle">
+                            <i class="bi bi-moon-stars"></i> Modo
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <!-- Hero Section - Sin imagen -->
+        <div class="p-5 bg-soft rounded-4 shadow mb-5" id="inicio">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold">Bienvenido al <span class="text-accent">Hub</span></h1>
+                    <p class="lead">Tu centro de recursos, documentación y comunidad. Encuentra todo lo que necesitas para desarrollar y crecer con nosotros.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-center">
+                        <a href="#recursos" class="btn btn-accent btn-lg rounded-pill">Explorar recursos <i class="bi bi-arrow-right"></i></a>
+                        <button class="btn btn-outline-accent btn-lg rounded-pill" data-bs-toggle="modal" data-bs-target="#contactModal">Contactar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Recursos (Terms, Privacy, Security, Status) -->
+        <section id="recursos" class="mb-5">
+            <h2 class="border-bottom pb-2 mb-4"><i class="bi bi-collection text-accent"></i> Recursos Legales y Técnicos</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="resource-card">
+                        <div class="text-center">
+                            <i class="bi bi-file-text-fill resource-icon"></i>
+                            <h4 class="card-title mt-3">Terms</h4>
+                            <p class="text-muted">Términos y condiciones de uso de nuestros servicios.</p>
+                            <button class="btn btn-outline-accent mt-2" data-bs-toggle="modal" data-bs-target="#termsModal">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="resource-card">
+                        <div class="text-center">
+                            <i class="bi bi-shield-lock-fill resource-icon"></i>
+                            <h4 class="card-title mt-3">Privacy</h4>
+                            <p class="text-muted">Políticas de privacidad y protección de datos.</p>
+                            <button class="btn btn-outline-accent mt-2" data-bs-toggle="modal" data-bs-target="#privacyModal">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="resource-card">
+                        <div class="text-center">
+                            <i class="bi bi-shield-fill-check resource-icon"></i>
+                            <h4 class="card-title mt-3">Security</h4>
+                            <p class="text-muted">Medidas de seguridad y buenas prácticas.</p>
+                            <button class="btn btn-outline-accent mt-2" data-bs-toggle="modal" data-bs-target="#securityModal">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="resource-card">
+                        <div class="text-center">
+                            <i class="bi bi-graph-up-arrow resource-icon"></i>
+                            <h4 class="card-title mt-3">Status</h4>
+                            <p class="text-muted">Estado actual de nuestros servicios y sistemas.</p>
+                            <button class="btn btn-outline-accent mt-2" data-bs-toggle="modal" data-bs-target="#statusModal">Ver estado</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Comunidad y Documentación -->
+        <section id="comunidad" class="mb-5">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="resource-card h-100">
+                        <h3><i class="bi bi-people-fill text-accent"></i> Community</h3>
+                        <p>Únete a nuestra comunidad de desarrolladores y usuarios. Comparte conocimiento, resuelve dudas y colabora en proyectos.</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-discord text-accent me-2"></i> Discord: 5,000+ miembros</li>
+                            <li class="mb-2"><i class="bi bi-github text-accent me-2"></i> GitHub: 2,500+ estrellas</li>
+                            <li class="mb-2"><i class="bi bi-stack-overflow text-accent me-2"></i> Stack Overflow: 1,200+ preguntas</li>
+                        </ul>
+                        <button class="btn btn-accent mt-3" data-bs-toggle="modal" data-bs-target="#communityModal">Unirse a la comunidad</button>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="resource-card h-100">
+                        <h3><i class="bi bi-file-earmark-text-fill text-accent"></i> Docs</h3>
+                        <p>Documentación completa de nuestras APIs, guías de inicio rápido y referencias técnicas.</p>
+                        <ol class="list-group list-group-numbered">
+                            <li class="list-group-item bg-transparent border-0">Guía de inicio rápido</li>
+                            <li class="list-group-item bg-transparent border-0">Referencia de API REST</li>
+                            <li class="list-group-item bg-transparent border-0">Ejemplos y tutoriales</li>
+                            <li class="list-group-item bg-transparent border-0">Preguntas frecuentes</li>
+                        </ol>
+                        <button class="btn btn-outline-accent mt-3" data-bs-toggle="modal" data-bs-target="#docsModal">Explorar docs</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Noticias y Artículos (versión textual) -->
+        <section id="noticias" class="mb-5">
+            <h2 class="border-bottom pb-2 mb-4"><i class="bi bi-newspaper text-accent"></i> Noticias y Artículos</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="resource-card">
+                        <h5 class="text-accent">Nueva versión de la API</h5>
+                        <p class="text-muted small">Hace 2 días</p>
+                        <p>Lanzamos la versión 3.0 con mejoras de rendimiento y nuevas funcionalidades.</p>
+                        <button class="btn btn-sm btn-outline-accent">Leer más</button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="resource-card">
+                        <h5 class="text-accent">Evento de la comunidad</h5>
+                        <p class="text-muted small">Hace 1 semana</p>
+                        <p>Gran meetup en Nueva York con más de 300 asistentes. ¡Gracias a todos!</p>
+                        <button class="btn btn-sm btn-outline-accent">Leer más</button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="resource-card">
+                        <h5 class="text-accent">Actualización de seguridad</h5>
+                        <p class="text-muted small">Hace 2 semanas</p>
+                        <p>Implementamos nuevas medidas de seguridad para proteger tus datos.</p>
+                        <button class="btn btn-sm btn-outline-accent">Leer más</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Manage Cookies -->
+        <section class="mb-5">
+            <div class="resource-card">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h3><i class="bi bi-cookie text-accent"></i> Manage Cookies</h3>
+                        <p>Personaliza tu experiencia de navegación gestionando tus preferencias de cookies. Puedes aceptar todas, rechazar las no esenciales o configurar tus preferencias.</p>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="essentialCookies" checked disabled>
+                            <label class="form-check-label" for="essentialCookies">Cookies esenciales (siempre activas)</label>
+                        </div>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="analyticsCookies">
+                            <label class="form-check-label" for="analyticsCookies">Cookies de análisis</label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="marketingCookies">
+                            <label class="form-check-label" for="marketingCookies">Cookies de marketing</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <button class="btn btn-accent btn-lg" onclick="mostrarAlerta('Preferencias guardadas')">Guardar preferencias</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contacto (con mailto) -->
+        <section id="contacto" class="mb-5">
+            <div class="resource-card text-center p-5">
+                <h2 class="mb-4"><i class="bi bi-envelope text-accent"></i> ¿Necesitas ayuda?</h2>
+                <p class="lead mb-4">Estamos aquí para responder tus preguntas. Escríbenos directamente.</p>
+                <div>
+                    <a href="mailto:hub@seekzy.com?subject=Consulta%20desde%20Seekzy%20Hub" class="btn btn-accent btn-lg rounded-pill px-5" id="mailtoHubBtn">
+                        <i class="bi bi-envelope-fill"></i> hub@seekzy.com
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales para cada sección -->
+    <!-- Modal Terms -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-file-text-fill text-accent"></i> Términos y Condiciones</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Aceptación de los términos</h6>
+                    <p>Al acceder y utilizar los servicios de Seekzy Hub, usted acepta cumplir con estos términos y condiciones.</p>
+                    <h6>2. Uso de los servicios</h6>
+                    <p>Los servicios se proporcionan "tal cual" y nos reservamos el derecho de modificarlos en cualquier momento.</p>
+                    <h6>3. Propiedad intelectual</h6>
+                    <p>Todo el contenido es propiedad de Seekzy Hub y está protegido por leyes de derechos de autor.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-accent" onclick="mostrarAlerta('Términos aceptados')">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Privacy -->
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-shield-lock-fill text-accent"></i> Políticas de Privacidad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Recopilación de datos</h6>
+                    <p>Recopilamos información básica para mejorar tu experiencia: nombre, email y preferencias.</p>
+                    <h6>Uso de la información</h6>
+                    <p>Utilizamos tus datos para personalizar contenido y mejorar nuestros servicios.</p>
+                    <h6>Protección de datos</h6>
+                    <p>Tus datos están encriptados y nunca compartimos información personal sin consentimiento.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-accent" onclick="mostrarAlerta('Preferencias guardadas')">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Security -->
+    <div class="modal fade" id="securityModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-shield-fill-check text-accent"></i> Seguridad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Medidas de seguridad implementadas</h6>
+                    <ul>
+                        <li>Encriptación de extremo a extremo</li>
+                        <li>Autenticación de dos factores</li>
+                        <li>Monitoreo 24/7 de actividad sospechosa</li>
+                        <li>Auditorías de seguridad regulares</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Status -->
+    <div class="modal fade" id="statusModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-graph-up-arrow text-accent"></i> Estado de los Servicios</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span>API Principal</span>
+                        <span class="badge-status badge-success">Operativo</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span>Base de datos</span>
+                        <span class="badge-status badge-success">Operativo</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span>Servicio de autenticación</span>
+                        <span class="badge-status badge-warning">Mantenimiento</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>CDN</span>
+                        <span class="badge-status badge-success">Operativo</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Community -->
+    <div class="modal fade" id="communityModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-people-fill text-accent"></i> Únete a la Comunidad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Elige tu plataforma favorita para unirte:</p>
+                    <div class="d-grid gap-3">
+                        <a href="#" class="btn btn-outline-accent text-start"><i class="bi bi-discord me-2"></i> Discord</a>
+                        <a href="#" class="btn btn-outline-accent text-start"><i class="bi bi-github me-2"></i> GitHub</a>
+                        <a href="#" class="btn btn-outline-accent text-start"><i class="bi bi-stack-overflow me-2"></i> Stack Overflow</a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Docs -->
+    <div class="modal fade" id="docsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-file-earmark-text-fill text-accent"></i> Documentación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Guías Rápidas</h6>
+                            <ul>
+                                <li><a href="#" class="text-decoration-none">Inicio rápido</a></li>
+                                <li><a href="#" class="text-decoration-none">Autenticación</a></li>
+                                <li><a href="#" class="text-decoration-none">Ejemplos básicos</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Referencia API</h6>
+                            <ul>
+                                <li><a href="#" class="text-decoration-none">REST API v3</a></li>
+                                <li><a href="#" class="text-decoration-none">WebSockets</a></li>
+                                <li><a href="#" class="text-decoration-none">SDKs</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Contacto -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-envelope text-accent"></i> Contacto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="contactName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="contactEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mensaje</label>
+                            <textarea class="form-control" rows="4" id="contactMessage" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-accent" onclick="enviarContacto()">Enviar mensaje</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-hub py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <ul class="footer-links">
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#securityModal">Security</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#statusModal">Status</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#communityModal">Community</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#docsModal">Docs</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact</a></li>
+                        <li><a href="#" onclick="mostrarGestionCookies()">Manage cookies</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <p class="mb-0 text-muted small">© 2026 Seekzy Hub, Inc. All rights reserved.</p>
+                    <p class="text-muted small mt-2">Do not share my personal information</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ============================================
+        // MODO OSCURO
+        // ============================================
+        const darkToggle = document.getElementById('darkToggle');
+        const body = document.body;
+
+        function setDarkMode(enable) {
+            if (enable) {
+                body.classList.add('dark-mode');
+                darkToggle.innerHTML = '<i class="bi bi-brightness-high"></i> Modo';
+                localStorage.setItem('hubDark', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                darkToggle.innerHTML = '<i class="bi bi-moon-stars"></i> Modo';
+                localStorage.setItem('hubDark', 'light');
+            }
+        }
+
+        // Verificar preferencia guardada
+        const savedMode = localStorage.getItem('hubDark');
+        if (savedMode === 'dark') {
+            setDarkMode(true);
+        } else if (savedMode === 'light') {
+            setDarkMode(false);
+        } else {
+            // Preferencia del sistema
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            setDarkMode(prefersDark);
+        }
+
+        if (darkToggle) {
+            darkToggle.addEventListener('click', () => setDarkMode(!body.classList.contains('dark-mode')));
+        }
+
+        // ============================================
+        // EFECTOS HOVER PARA BOTÓN DE MAILTO
+        // ============================================
+        const mailtoBtn = document.getElementById('mailtoHubBtn');
+        if (mailtoBtn) {
+            const originalText = mailtoBtn.innerHTML;
+            mailtoBtn.addEventListener('mouseenter', function() {
+                this.innerHTML = '<i class="bi bi-envelope-fill"></i> Enviar correo ahora';
+            });
+            mailtoBtn.addEventListener('mouseleave', function() {
+                this.innerHTML = originalText;
+            });
+        }
+
+        // ============================================
+        // FUNCIÓN PARA MOSTRAR ALERTAS
+        // ============================================
+        function mostrarAlerta(mensaje, tipo = 'success') {
+            // Crear elemento de alerta
+            const alertaDiv = document.createElement('div');
+            alertaDiv.className = `alert alert-${tipo} alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3`;
+            alertaDiv.style.zIndex = '9999';
+            alertaDiv.style.maxWidth = '400px';
+            alertaDiv.innerHTML = `
+                <i class="bi ${tipo === 'success' ? 'bi-check-circle-fill' : 'bi-info-circle-fill'} me-2"></i>
+                ${mensaje}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertaDiv);
+            
+            // Auto-cerrar después de 3 segundos
+            setTimeout(() => {
+                alertaDiv.classList.remove('show');
+                setTimeout(() => alertaDiv.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================
+        // FUNCIÓN PARA ENVIAR CONTACTO
+        // ============================================
+        function enviarContacto() {
+            const nombre = document.getElementById('contactName')?.value;
+            const email = document.getElementById('contactEmail')?.value;
+            const mensaje = document.getElementById('contactMessage')?.value;
+            
+            if (!nombre || !email || !mensaje) {
+                mostrarAlerta('Por favor completa todos los campos', 'warning');
+                return;
+            }
+            
+            mostrarAlerta('¡Mensaje enviado! Te contactaremos pronto', 'success');
+            
+            // Limpiar formulario
+            document.getElementById('contactForm')?.reset();
+            
+            // Cerrar modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('contactModal'));
+            if (modal) modal.hide();
+        }
+
+        // ============================================
+        // FUNCIÓN PARA MOSTRAR GESTIÓN DE COOKIES
+        // ============================================
+        function mostrarGestionCookies() {
+            const cookiesSection = document.querySelector('section.mb-5 .resource-card');
+            if (cookiesSection) {
+                cookiesSection.scrollIntoView({ behavior: 'smooth' });
+                cookiesSection.style.backgroundColor = '#fff3cd';
+                setTimeout(() => {
+                    cookiesSection.style.backgroundColor = '';
+                }, 1000);
+            }
+            mostrarAlerta('Configura tus preferencias de cookies', 'info');
+        }
+
+        // ============================================
+        // EFECTOS HOVER PARA EL BOTÓN FLOTANTE
+        // ============================================
+        const floatBtn = document.getElementById('contactFloatBtn');
+        if (floatBtn) {
+            floatBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1) rotate(10deg)';
+            });
+            floatBtn.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0)';
+            });
+        }
+
+        // ============================================
+        // EXPONER FUNCIONES GLOBALMENTE
+        // ============================================
+        window.mostrarAlerta = mostrarAlerta;
+        window.enviarContacto = enviarContacto;
+        window.mostrarGestionCookies = mostrarGestionCookies;
+    </script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MultiRepuestos SD | Expertos en Repuestos en Santo Domingo</title>
+    
+    <!-- Meta tags para SEO -->
+    <meta name="description" content="MultiRepuestos SD: Taller mecánico general y venta de repuestos originales en Santo Domingo. Calificación 4.2 ★★★★☆. Servicio técnico especializado y diagnóstico computarizado.">
+    <meta name="keywords" content="repuestos, Santo Domingo, taller mecánico, piezas originales, Seekzy RD, reparación de autos, mecánica general, diagnóstico computarizado">
+    <meta name="author" content="MultiRepuestos SD">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="MultiRepuestos SD - Taller y Repuestos en Santo Domingo">
+    <meta property="og:description" content="Calificación 4.2 ★★★★☆. Taller mecánico general y venta de repuestos originales en Santo Domingo.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1200">
+    <meta property="og:url" content="https://seekzy.com/tiendas/multirepuestos-sd">
+    <meta property="og:type" content="business.business">
+    <meta property="business:contact_data:street_address" content="Av. Winston Churchill, Santo Domingo">
+    <meta property="business:contact_data:locality" content="Santo Domingo">
+    <meta property="business:contact_data:country_name" content="República Dominicana">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MultiRepuestos SD - Taller y Repuestos">
+    <meta name="twitter:description" content="⭐ 4.2 - Taller mecánico y venta de repuestos originales en Santo Domingo">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1200">
+    
+    <!-- Favicon igual al de la página principal -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23E67E22' /%3E%3Cpath d='M35 35 L50 20 L65 35 L58 35 L58 58 L42 58 L42 35Z' fill='white' /%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Estilos personalizados -->
+    <style>
+        /* Variables y reset - IGUAL QUE LA PÁGINA PRINCIPAL */
+        :root {
+            --naranja-principal: #E67E22;
+            --naranja-oscuro: #BF5B1A;
+            --naranja-claro: #f39c12;
+            --bg-claro: #f8f9fa;
+            --texto-claro: #212529;
+            --bg-oscuro: #121212;
+            --texto-oscuro: #eaeef2;
+            --card-oscuro: #1e1e2a;
+            --transicion: all 0.3s ease;
+        }
+
+        * {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            transition: background-color 0.3s, color 0.3s;
+            background-color: var(--bg-claro);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Modo oscuro - IGUAL QUE LA PÁGINA PRINCIPAL */
+        .dark-mode {
+            background-color: var(--bg-oscuro);
+            color: var(--texto-oscuro);
+        }
+
+        .dark-mode .card,
+        .dark-mode .list-group-item,
+        .dark-mode .modal-content,
+        .dark-mode .bg-light,
+        .dark-mode .bg-white,
+        .dark-mode footer,
+        .dark-mode .hero-section,
+        .dark-mode .navbar {
+            background-color: var(--card-oscuro) !important;
+            color: var(--texto-oscuro) !important;
+            border-color: #334 !important;
+        }
+
+        .dark-mode .navbar {
+            background-color: #1a1a2a !important;
+        }
+
+        .dark-mode .navbar .nav-link,
+        .dark-mode .navbar .navbar-brand {
+            color: white !important;
+        }
+
+        .dark-mode .navbar .nav-link:hover,
+        .dark-mode .navbar .navbar-brand:hover {
+            color: var(--naranja-principal) !important;
+        }
+
+        .dark-mode .btn-outline-warning {
+            border-color: var(--naranja-principal);
+            color: var(--naranja-principal);
+        }
+
+        .dark-mode .btn-outline-warning:hover {
+            background: var(--naranja-principal);
+            color: #121212;
+        }
+
+        .dark-mode .text-muted {
+            color: #aaa !important;
+        }
+
+        .dark-mode .text-white {
+            color: var(--texto-oscuro) !important;
+        }
+
+        .dark-mode .bg-dark {
+            background-color: #1a1a2a !important;
+        }
+
+        /* Branding - IGUAL QUE LA PÁGINA PRINCIPAL */
+        .brand-personalizada {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, var(--naranja-principal), var(--naranja-oscuro));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
+        }
+
+        .dark-mode .brand-personalizada {
+            background: linear-gradient(145deg, var(--naranja-claro), var(--naranja-principal));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        /* Hero Section - MEJORADO */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(191, 91, 26, 0.95)), 
+                        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            min-height: 300px;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .dark-mode .hero-section {
+            background: linear-gradient(135deg, rgba(26, 26, 42, 0.95), rgba(30, 30, 42, 0.98)), 
+                        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1600');
+        }
+
+        /* Efectos hover  */
+        .effect-hover {
+            transition: var(--transicion);
+            cursor: pointer;
+        }
+
+        .effect-hover:hover {
+            background-color: var(--naranja-principal) !important;
+            color: white !important;
+            transform: translateX(10px);
+        }
+
+        .effect-button {
+            transition: var(--transicion);
+        }
+
+        .effect-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+            background-color: var(--naranja-oscuro) !important;
+        }
+
+        /* Estrellas de calificación */
+        .rating-star {
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        .rating-badge {
+            background-color: var(--naranja-principal);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* Reseñas */
+        .resena-item {
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+            transition: var(--transicion);
+        }
+
+        .resena-item:hover {
+            background-color: rgba(230, 126, 34, 0.1);
+            transform: translateX(5px);
+        }
+
+        .dark-mode .resena-item {
+            border-bottom-color: #445;
+        }
+
+        .resena-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Video placeholder  */
+        .video-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #E67E22 0%, #BF5B1A 100%);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transicion);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.25);
+            padding: 20px;
+        }
+
+        .video-placeholder:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.4);
+        }
+
+        .video-placeholder i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            transition: var(--transicion);
+        }
+
+        .video-placeholder:hover i {
+            transform: scale(1.1);
+            color: #ffd700;
+        }
+
+        /* Tarjetas de información */
+        .info-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: 100%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transicion);
+            border: 1px solid transparent;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.2);
+            border-color: var(--naranja-principal);
+        }
+
+        .dark-mode .info-card {
+            background-color: var(--card-oscuro);
+        }
+
+        /* Botón de modo oscuro */
+        #btnModo {
+            transition: var(--transicion);
+        }
+
+        #btnModo:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 200px;
+                padding: 2rem 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .brand-personalizada {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar - IGUAL QUE LA PÁGINA PRINCIPAL -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='28' fill='%23E67E22' stroke='%23BF5B1A' stroke-width='2'/%3E%3Cpath d='M22 20 L18 28 L22 28 L20 34 L26 30 L30 38 L34 30 L40 34 L38 28 L42 28 L38 20 L34 26 L30 18 L26 26 L22 20Z' fill='white'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23BF5B1A'/%3E%3Ccircle cx='36' cy='24' r='2' fill='%23BF5B1A'/%3E%3C/svg%3E" alt="Logo Seekzy" width="40" height="40" class="me-2">
+                <div>
+                    <span class="brand-personalizada">MULTIRREPUESTOS SD</span>
+                    <span class="d-block text-white-50 small">VERIFICADO POR SEEKZY</span>
+                </div>
+            </a>
+            <div class="d-flex">
+                <button class="btn btn-outline-warning me-2" id="btnModo">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <a href="../index.html" class="btn btn-outline-light">
+                    <i class="bi bi-house"></i> Inicio
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section con calificación -->
+    <header class="hero-section text-center text-white d-flex align-items-center">
+        <div class="container">
+            <div class="rating-badge mx-auto">
+                <i class="bi bi-star-fill rating-star"></i> 4.2 ★★★★☆ (6 reseñas)
+            </div>
+            <h1 class="display-3 fw-bold">Calidad en cada pieza</h1>
+            <p class="lead">El taller líder de Santo Domingo con repuestos 100% originales.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <!-- Carrusel de imágenes -->
+            <div class="col-md-7">
+                <div id="storeCarousel" class="carousel slide shadow rounded-4 overflow-hidden" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1200" class="d-block w-100 img-fluid" alt="Taller MultiRepuestos SD" style="height: 400px; object-fit: cover;">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1200" class="d-block w-100 img-fluid" alt="Repuestos originales" style="height: 400px; object-fit: cover;">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&q=80&w=1200" class="d-block w-100 img-fluid" alt="Mecánicos trabajando" style="height: 400px; object-fit: cover;">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#storeCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#storeCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Información y servicios -->
+            <div class="col-md-5">
+                <div class="info-card">
+                    <h3><i class="bi bi-tools" style="color: #E67E22;"></i> Nuestros Servicios</h3>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item effect-hover bg-transparent">
+                            <i class="bi bi-check-circle-fill" style="color: #E67E22;"></i> Mecánica General
+                        </li>
+                        <li class="list-group-item effect-hover bg-transparent">
+                            <i class="bi bi-check-circle-fill" style="color: #E67E22;"></i> Diagnóstico Computarizado
+                        </li>
+                        <li class="list-group-item effect-hover bg-transparent">
+                            <i class="bi bi-check-circle-fill" style="color: #E67E22;"></i> Venta de Frenos y Suspensión
+                        </li>
+                        <li class="list-group-item effect-hover bg-transparent">
+                            <i class="bi bi-check-circle-fill" style="color: #E67E22;"></i> Repuestos Originales
+                        </li>
+                        <li class="list-group-item effect-hover bg-transparent">
+                            <i class="bi bi-check-circle-fill" style="color: #E67E22;"></i> Mantenimiento Preventivo
+                        </li>
+                    </ul>
+                    
+                    <h4><i class="bi bi-clock" style="color: #E67E22;"></i> Horarios de Atención</h4>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item bg-transparent">Lunes a Viernes: 8:00 AM - 6:00 PM</li>
+                        <li class="list-group-item bg-transparent">Sábados: 8:00 AM - 1:00 PM</li>
+                        <li class="list-group-item bg-transparent">Domingos: Cerrado</li>
+                    </ol>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-geo-alt fs-4 me-2" style="color: #E67E22;"></i>
+                        <span><strong>Ubicación:</strong> Av. Winston Churchill, Santo Domingo</span>
+                    </div>
+                    
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-telephone fs-4 me-2" style="color: #E67E22;"></i>
+                        <span><strong>Teléfono:</strong> +1 809-555-1234</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE RESEÑAS - IGUAL QUE LA PÁGINA PRINCIPAL -->
+        <section class="mt-5">
+            <h2 class="border-bottom pb-2"><i class="bi bi-star" style="color: #E67E22;"></i> Reseñas de clientes</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="info-card" id="reseñasContainer">
+                        <!-- Las reseñas se cargarán dinámicamente con JavaScript -->
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card text-center">
+                        <h4>Calificación general</h4>
+                        <div class="display-1" style="color: #E67E22;">4.2</div>
+                        <div class="rating-star fs-3 mb-3">★★★★☆</div>
+                        <p class="text-muted">Basado en 6 reseñas</p>
+                        <button class="btn btn-seekzy w-100" data-bs-toggle="modal" data-bs-target="#reseñaModal">
+                            <i class="bi bi-pencil-square"></i> Escribir una reseña
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE VIDEO - CON ESTILO DE LA PÁGINA PRINCIPAL -->
+        <section class="mt-5">
+            <h2 class="border-bottom pb-2"><i class="bi bi-play-circle" style="color: #E67E22;"></i> Video del Mes</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="video-placeholder" onclick="mostrarVideoModal()">
+                        <i class="bi bi-play-circle-fill"></i>
+                        <h3>Ver video promocional</h3>
+                        <p>Conoce nuestros servicios y taller</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card h-100">
+                        <h5><i class="bi bi-info-circle" style="color: #E67E22;"></i> Sobre este video</h5>
+                        <p>En este video mostramos nuestro taller completamente equipado y explicamos los servicios que ofrecemos. Incluye entrevistas con nuestros mecánicos especializados y testimonios de clientes satisfechos.</p>
+                        <ul class="mt-3">
+                            <li><i class="bi bi-check-circle text-success"></i> Diagnóstico computarizado</li>
+                            <li><i class="bi bi-check-circle text-success"></i> Repuestos originales</li>
+                            <li><i class="bi bi-check-circle text-success"></i> Garantía en todos los servicios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE UBICACIÓN Y NOTICIAS -->
+        <section class="mt-5">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="bi bi-geo-alt" style="color: #E67E22;"></i> Ubicación Exacta</h5>
+                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60529.32712368157!2d-69.97746198724943!3d18.48606940352494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eaf89f1107d5ab1%3A0x8eaf89f1107d5ab1!2sSanto%20Domingo!5e0!3m2!1ses!2sdo!4v1700000000000" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <p class="mt-2 text-muted">
+                        <i class="bi bi-geo-alt"></i> Av. Winston Churchill, Santo Domingo, República Dominicana
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card" id="noticias">
+                        <h5><i class="bi bi-newspaper" style="color: #E67E22;"></i> Noticias del Sector</h5>
+                        <article class="mb-3 pb-3 border-bottom effect-hover">
+                            <h6>Nuevas regulaciones de emisiones en RD</h6>
+                            <p class="small">A partir del próximo mes, los talleres deberán contar con certificación ambiental. En MultiRepuestos ya estamos preparados.</p>
+                        </article>
+                        <article class="mb-3 pb-3 border-bottom effect-hover">
+                            <h6>Llegan repuestos originales de Japón</h6>
+                            <p class="small">Nuevo lote de repuestos originales para vehículos japoneses con 30% de descuento por lanzamiento.</p>
+                        </article>
+                        <article class="effect-hover">
+                            <h6>Taller gratuito de mecánica básica</h6>
+                            <p class="small">Este sábado 20 de marzo, taller gratuito de mecánica básica para mujeres. Cupos limitados.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE CONTACTO -->
+        <section class="mt-5 text-center">
+            <div class="info-card p-5">
+                <h3><i class="bi bi-envelope" style="color: #E67E22;"></i> ¿Tienes dudas?</h3>
+                <p class="lead mb-4">Contáctanos directamente por correo electrónico</p>
+                <a href="mailto:ventas@multirepuestos-sd.com?subject=Consulta%20desde%20Seekzy" class="btn btn-seekzy btn-lg rounded-pill effect-button" id="mailtoBtn">
+                    <i class="bi bi-envelope-at"></i> Enviar correo ahora
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales -->
+    <!-- Modal de Video -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-youtube" style="color: #FF0000;"></i> Video Promocional
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="ratio ratio-16x9">
+                        <iframe 
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&autoplay=1" 
+                            title="Video promocional MultiRepuestos SD"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Reseñas -->
+    <div class="modal fade" id="reseñaModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-pencil-square" style="color: #E67E22;"></i> Reseñar MultiRepuestos SD</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reviewForm">
+                        <div class="mb-3">
+                            <label class="form-label">Tu nombre</label>
+                            <input type="text" class="form-control" id="reviewerName" placeholder="ej. Juan Pérez" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Valoración (1-5)</label>
+                            <select class="form-select" id="reviewStars">
+                                <option value="5">5 ★ - Excelente</option>
+                                <option value="4">4 ★ - Bueno</option>
+                                <option value="3">3 ★ - Regular</option>
+                                <option value="2">2 ★ - Malo</option>
+                                <option value="1">1 ★ - Pésimo</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comentario</label>
+                            <textarea class="form-control" rows="3" id="reviewText" placeholder="Cuéntanos tu experiencia..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-seekzy w-100">Enviar reseña</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Privacidad -->
+    <div class="modal fade" id="modalPrivacidad" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-shield-lock" style="color: #E67E22;"></i> Políticas de Privacidad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="politicas-grid">
+                        <div class="politica-item">
+                            <i class="bi bi-database" style="color: #E67E22; font-size: 1.5rem;"></i>
+                            <h6 class="mt-2">Recopilación de datos</h6>
+                            <p class="small">Tus datos están protegidos bajo las leyes de República Dominicana. Solo usamos tu información para mejorar tu experiencia.</p>
+                        </div>
+                        <div class="politica-item">
+                            <i class="bi bi-shield-check" style="color: #E67E22; font-size: 1.5rem;"></i>
+                            <h6 class="mt-2">Protección</h6>
+                            <p class="small">Tus datos están encriptados y nunca compartimos información personal sin consentimiento.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-seekzy" data-bs-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer - IGUAL QUE LA PÁGINA PRINCIPAL -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <span class="text-white-50">© 2026 MultiRepuestos SD - Verificado por Seekzy RD</span>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3 fs-5 social-icon" style="transition: all 0.3s;" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='white'">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="#" class="text-white me-3 fs-5 social-icon" style="transition: all 0.3s;" onmouseover="this.style.color='#1877f2'" onmouseout="this.style.color='white'">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="text-white me-3 fs-5 social-icon" style="transition: all 0.3s;" onmouseover="this.style.color='#1DA1F2'" onmouseout="this.style.color='white'">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <button class="btn btn-sm btn-outline-warning ms-3" data-bs-toggle="modal" data-bs-target="#modalPrivacidad">
+                        <i class="bi bi-shield-lock"></i> Privacidad
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // Reseñas 
+        const reseñas = [
+            {
+                autor: "Carlos Rodríguez",
+                estrellas: 5,
+                comentario: "Excelente servicio, me diagnosticaron el problema rápido y los repuestos son originales. Muy recomendado.",
+                fecha: "Hace 2 días"
+            },
+            {
+                autor: "María González",
+                estrellas: 4,
+                comentario: "Buen taller, precios justos. La atención al cliente es buena. Volvería sin dudas.",
+                fecha: "Hace 1 semana"
+            },
+            {
+                autor: "Juan Pérez",
+                estrellas: 4,
+                comentario: "Repuestos originales y mecánicos expertos. Tardaron un poco pero el trabajo quedó bien.",
+                fecha: "Hace 2 semanas"
+            },
+            {
+                autor: "Ana Martínez",
+                estrellas: 4,
+                comentario: "Buen servicio post-venta, me explicaron todo lo que le hicieron al carro.",
+                fecha: "Hace 3 semanas"
+            },
+            {
+                autor: "Pedro Sánchez",
+                estrellas: 3,
+                comentario: "El servicio está bien, pero los precios son un poco altos comparado con otros talleres.",
+                fecha: "Hace 1 mes"
+            },
+            {
+                autor: "Luisa Fernández",
+                estrellas: 5,
+                comentario: "Excelente taller, me salvaron de una emergencia. Muy profesionales y rápidos.",
+                fecha: "Hace 1 mes"
+            }
+        ];
+
+        // Cargar reseñas
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('reseñasContainer');
+            if (container) {
+                container.innerHTML = reseñas.map(r => {
+                    const estrellas = '★'.repeat(r.estrellas) + '☆'.repeat(5 - r.estrellas);
+                    return `
+                        <div class="resena-item">
+                            <div class="d-flex justify-content-between">
+                                <strong>${r.autor}</strong>
+                                <span class="rating-star">${estrellas}</span>
+                            </div>
+                            <p class="mt-2">"${r.comentario}"</p>
+                            <small class="text-muted">${r.fecha}</small>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Inicializar formulario de reseñas
+            const form = document.getElementById('reviewForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const nombre = document.getElementById('reviewerName').value;
+                    const estrellas = document.getElementById('reviewStars').value;
+                    const comentario = document.getElementById('reviewText').value;
+
+                    Swal.fire({
+                        title: '¡Reseña enviada!',
+                        html: `
+                            <strong>${nombre}</strong><br>
+                            Calificación: ${'★'.repeat(parseInt(estrellas))}${'☆'.repeat(5 - parseInt(estrellas))}<br>
+                            Comentario: "${comentario || 'Sin comentario'}"<br><br>
+                            ¡Gracias por reseñar MultiRepuestos SD!
+                        `,
+                        icon: 'success',
+                        confirmButtonColor: '#E67E22',
+                        background: document.body.classList.contains('dark-mode') ? '#1e1e2a' : '#fff',
+                        color: document.body.classList.contains('dark-mode') ? '#fff' : '#000'
+                    });
+
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('reseñaModal'));
+                    if (modal) modal.hide();
+                    form.reset();
+                });
+            }
+        });
+
+        // Función para mostrar video modal
+        function mostrarVideoModal() {
+            const videoModal = new bootstrap.Modal(document.getElementById('videoModal'));
+            videoModal.show();
+        }
+
+        // MODO OSCURO - IGUAL QUE LA PÁGINA PRINCIPAL
+        const btnModo = document.getElementById('btnModo');
+        const body = document.body;
+
+        function setDarkMode(enable) {
+            if (enable) {
+                body.classList.add('dark-mode');
+                btnModo.innerHTML = '<i class="bi bi-brightness-high"></i>';
+                localStorage.setItem('tiendaDark', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                btnModo.innerHTML = '<i class="bi bi-moon-fill"></i>';
+                localStorage.setItem('tiendaDark', 'light');
+            }
+        }
+
+        // Sincronizar con el modo de la página principal
+        const modoPrincipal = localStorage.getItem('seekzyDark');
+        const modoTienda = localStorage.getItem('tiendaDark');
+        
+        if (modoPrincipal === 'dark' || modoTienda === 'dark') {
+            setDarkMode(true);
+        } else if (modoPrincipal === 'light' || modoTienda === 'light') {
+            setDarkMode(false);
+        } else {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            setDarkMode(prefersDark);
+        }
+
+        btnModo.addEventListener('click', () => setDarkMode(!body.classList.contains('dark-mode')));
+
+        // Efecto hover para el botón de correo
+        const mailtoBtn = document.getElementById('mailtoBtn');
+        if (mailtoBtn) {
+            mailtoBtn.addEventListener('mouseenter', function() {
+                this.innerHTML = '<i class="bi bi-envelope-fill"></i> Enviar correo ahora';
+            });
+            mailtoBtn.addEventListener('mouseleave', function() {
+                this.innerHTML = '<i class="bi bi-envelope-at"></i> Enviar correo ahora';
+            });
+        }
+
+        // Exponer función globalmente
+        window.mostrarVideoModal = mostrarVideoModal;
+    </script>
+</body>
+</html>
